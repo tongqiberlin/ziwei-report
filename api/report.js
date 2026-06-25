@@ -35,10 +35,13 @@ export default async function handler(req, res) {
     });
     const data = await response.json();
     const raw = data.content.map(b => b.text || '').join('');
-    const match = raw.match(/\{[\s\S]*\}/);
-    if (!match) throw new Error('未找到有效JSON');
-    const parsed = JSON.parse(match[0]);
-    res.status(200).json(parsed);
+const match = raw.match(/\{[\s\S]*\}/);
+if (!match) throw new Error('未找到有效JSON');
+let jsonStr = match[0];
+jsonStr = jsonStr.replace(/[\u201c\u201d\u2018\u2019]/g, '"');
+jsonStr = jsonStr.replace(/，/g, ',').replace(/：/g, ':');
+const parsed = JSON.parse(jsonStr);
+res.status(200).json(parsed);
   } catch (e) {
     res.status(500).json({ error: '解析失败：' + e.message });
   }
