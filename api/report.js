@@ -28,7 +28,7 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         model: 'claude-sonnet-4-6',
-        max_tokens: 1000,
+        max_tokens: 2000,
         system: SYSTEM,
         messages: [{ role: 'user', content: '分析此命盘：\n\n' + mingpan }],
       }),
