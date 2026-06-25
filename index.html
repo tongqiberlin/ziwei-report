@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>紫微斗数命事财报告</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif;background:#f5f5f5;min-height:100vh;padding:1.5rem 1rem}
+.wrap{max-width:720px;margin:0 auto}
+.card{background:#fff;border-radius:12px;border:0.5px solid rgba(0,0,0,0.1);padding:1.5rem;margin-bottom:1rem}
+h1{font-size:22px;font-weight:500;margin-bottom:6px}
+.sub{font-size:13px;color:#888;margin-bottom:1.5rem}
+.guide{background:#f9f9f9;border-radius:10px;padding:1rem;margin-bottom:1rem}
+.guide-title{font-size:12px;font-weight:500;color:#888;margin-bottom:8px}
+.step{display:flex;gap:10px;margin-bottom:6px;align-items:flex-start}
+.step-n{width:20px;height:20px;border-radius:50%;background:#e8e8e8;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#555;flex-shrink:0}
+.step p{font-size:13px;color:#444;line-height:1.5}
+textarea{width:100%;min-height:150px;border:0.5px solid rgba(0,0,0,0.15);border-radius:10px;padding:.875rem;font-size:13px;line-height:1.6;resize:vertical;font-family:inherit;margin-bottom:.875rem}
+textarea:focus{outline:none;border-color:rgba(0,0,0,0.3)}
+.btn{width:100%;padding:.875rem;border:none;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;background:#1a1a1a;color:#fff;transition:opacity .15s}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.err{color:#b71c1c;font-size:13px;margin-bottom:8px}
+.report-head{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;padding-bottom:1.25rem;border-bottom:0.5px solid rgba(0,0,0,0.08)}
+.avatar{width:48px;height:48px;border-radius:50%;background:#e8f5e9;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.report-title{font-size:18px;font-weight:500}
+.report-sub{font-size:12px;color:#888;margin-top:2px}
+.reset-btn{margin-left:auto;font-size:12px;color:#888;background:none;border:0.5px solid rgba(0,0,0,0.15);border-radius:6px;padding:4px 10px;cursor:pointer}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem}
+.chip{font-size:12px;padding:3px 10px;background:#f5f5f5;border-radius:6px;color:#555}
+.chip span{color:#1a1a1a;font-weight:500}
+.legend{display:flex;gap:10px;flex-wrap:wrap;padding:.75rem 1rem;background:#f9f9f9;border-radius:8px;margin-bottom:1.25rem}
+.legend span{font-size:12px;color:#888;margin-right:2px}
+.legend-item{display:flex;align-items:center;gap:4px;font-size:12px;color:#555}
+.tabs{display:flex;gap:0;border-bottom:0.5px solid rgba(0,0,0,0.1);margin-bottom:1.25rem;overflow-x:auto}
+.tab{padding:8px 14px;font-size:13px;background:none;border:none;border-bottom:2px solid transparent;color:#888;cursor:pointer;white-space:nowrap}
+.tab.on{color:#1a1a1a;border-bottom-color:#1a1a1a;font-weight:500}
+.section{display:none}
+.section.on{display:block}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.25rem}
+.metric{background:#f7f7f7;border-radius:8px;padding:.75rem 1rem}
+.metric-label{font-size:11px;color:#888;margin-bottom:4px}
+.metric-val{font-size:17px;font-weight:500}
+.section-card{background:#fff;border:0.5px solid rgba(0,0,0,0.1);border-radius:12px;padding:1rem 1.25rem;margin-bottom:.875rem}
+.section-title{font-size:13px;font-weight:500;margin-bottom:.75rem;display:flex;align-items:center;gap:6px}
+.row{display:flex;gap:8px;margin-bottom:8px;font-size:13px}
+.row-label{color:#888;min-width:72px;flex-shrink:0;padding-top:1px}
+.row-val{color:#1a1a1a;line-height:1.6;flex:1}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;font-weight:500;margin-right:3px}
+.lu{background:#e8f5e9;color:#2e7d32}
+.quan{background:#ede7f6;color:#4527a0}
+.ke{background:#e3f2fd;color:#1565c0}
+.ji{background:#ffebee;color:#b71c1c}
+.alert-warn{background:#fff8e1;border-radius:8px;padding:.75rem;margin-top:8px;font-size:13px;color:#795548}
+.alert-good{background:#e8f5e9;border-radius:8px;padding:.75rem;margin-top:8px;font-size:13px;color:#2e7d32}
+.highlight{display:flex;gap:8px;margin-bottom:6px;align-items:flex-start}
+.dot{width:5px;height:5px;border-radius:50%;background:#888;margin-top:7px;flex-shrink:0}
+.year-item{display:flex;gap:12px;padding:10px 0;border-bottom:0.5px solid rgba(0,0,0,0.06);font-size:13px;align-items:flex-start}
+.year-item:last-child{border-bottom:none}
+.year-badge{min-width:44px;font-size:12px;font-weight:500;padding:2px 6px;border-radius:4px;text-align:center;flex-shrink:0}
+.year-title{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin-bottom:4px}
+.year-age{font-size:12px;color:#aaa}
+.year-desc{color:#666;line-height:1.5}
+.loading{text-align:center;padding:3rem 0;color:#888;font-size:14px}
+.dots{display:inline-flex;gap:6px;margin-top:12px}
+.dots span{width:8px;height:8px;border-radius:50%;background:#ccc;animation:pulse 1.2s ease-in-out infinite}
+.dots span:nth-child(2){animation-delay:.2s}
+.dots span:nth-child(3){animation-delay:.4s}
+@keyframes pulse{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+.note{font-size:12px;color:#aaa;text-align:center;margin-top:1rem;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="input-view" class="card">
+  <h1>紫微斗数命事财报告</h1>
+  <p class="sub">粘贴文墨天机导出的命盘文本，自动生成命事财分析</p>
+  <div class="guide">
+    <div class="guide-title">如何获取文墨天机命盘文本</div>
+    <div class="step"><div class="step-n">1</div><p>打开文墨天机 APP，进入命例页面</p></div>
+    <div class="step"><div class="step-n">2</div><p>点击右上角「···」菜单</p></div>
+    <div class="step"><div class="step-n">3</div><p>选择「分享/导出」→「复制文本」</p></div>
+    <div class="step"><div class="step-n">4</div><p>将复制的文本粘贴到下方输入框（注意：只复制命盘数据，不要包含前面的提示词）</p></div>
+  </div>
+  <textarea id="input" placeholder="在此粘贴文墨天机导出的命盘文本（以「文墨天机紫微斗数命盘」开头）..."></textarea>
+  <div id="err" class="err" style="display:none"></div>
+  <button class="btn" id="gen-btn" onclick="generate()">生成命事财报告</button>
+</div>
+
+<div id="loading-view" style="display:none" class="card">
+  <div class="loading">
+    <div>正在解盘分析中，请稍候...</div>
+    <div class="dots"><span></span><span></span><span></span></div>
+  </div>
+</div>
+
+<div id="report-view" style="display:none">
+  <div class="card">
+    <div class="report-head">
+      <div class="avatar">☯</div>
+      <div>
+        <div class="report-title">紫微斗数命事财报告</div>
+        <div class="report-sub" id="r-lunar"></div>
+      </div>
+      <button class="reset-btn" onclick="reset()">重新输入</button>
+    </div>
+    <div class="chips" id="r-chips"></div>
+    <div class="legend">
+      <span>四化：</span>
+      <div class="legend-item"><span class="tag lu">禄</span>顺利·财缘</div>
+      <div class="legend-item"><span class="tag quan">权</span>升职·掌权</div>
+      <div class="legend-item"><span class="tag ke">科</span>贵人·专业</div>
+      <div class="legend-item"><span class="tag ji">忌</span>阻碍·注意</div>
+    </div>
+    <div class="tabs">
+      <button class="tab on" onclick="switchTab(0,this)">命宫性格</button>
+      <button class="tab" onclick="switchTab(1,this)">事业运</button>
+      <button class="tab" onclick="switchTab(2,this)">财运</button>
+      <button class="tab" onclick="switchTab(3,this)">大限流年</button>
+      <button class="tab" onclick="switchTab(4,this)">综合建议</button>
+    </div>
+
+    <div id="tab-0" class="section on">
+      <div class="metrics" id="r-ming-metrics"></div>
+      <div class="section-card">
+        <div class="section-title">命宫性格分析</div>
+        <div id="r-character" style="font-size:13px;line-height:1.8;color:#333;margin-bottom:12px"></div>
+        <div id="r-highlights"></div>
+      </div>
+    </div>
+
+    <div id="tab-1" class="section">
+      <div class="section-card">
+        <div class="section-title">事业总览</div>
+        <div id="r-shiye-summary" style="font-size:13px;line-height:1.8;color:#333;margin-bottom:12px"></div>
+        <div class="row"><div class="row-label">官禄宫</div><div class="row-val" id="r-gonglu"></div></div>
+        <div class="row"><div class="row-label">当前大限</div><div class="row-val" id="r-daxian"></div></div>
+        <div id="r-attention"></div>
+      </div>
+    </div>
+
+    <div id="tab-2" class="section">
+      <div class="section-card">
+        <div class="section-title">财运总览</div>
+        <div id="r-cai-summary" style="font-size:13px;line-height:1.8;color:#333;margin-bottom:12px"></div>
+        <div class="row"><div class="row-label">财帛宫</div><div class="row-val" id="r-caibao"></div></div>
+        <div class="row"><div class="row-label">田宅财库</div><div class="row-val" id="r-tianzhai"></div></div>
+        <div id="r-strategy"></div>
+      </div>
+    </div>
+
+    <div id="tab-3" class="section">
+      <div class="section-card">
+        <div class="section-title">当前大限流年</div>
+        <div id="r-years"></div>
+      </div>
+    </div>
+
+    <div id="tab-4" class="section">
+      <div id="r-suggestions"></div>
+      <div class="note">以上分析仅供研究和参考目的，不构成任何人生决策依据。<br>命运在于自身努力，命理是参考，行动才是关键。</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const SYSTEM = `你是一位专业的紫微斗数解盘师，精通飞星紫微流派。
+
+解盘流程（必须严格按此顺序）：
+1. 先看官禄宫（事业宫）：飞禄、权、科、忌各落何处
+2. 再看命宫：飞禄、权、科、忌各落何处
+3. 再看迁移宫：只看禄
+4. 再看疾厄宫：看禄和忌
+5. 最后看财帛宫：只看禄（有自化忌或飞忌到命宫才额外说明）
+6. 禄找原因
+
+只返回JSON，不要有任何其他文字，格式：
+{
+  "basicInfo":{"gender":"","lunarDate":"","mingZhu":"","shenZhu":"","shenGong":"","wuXingJu":""},
+  "mingGong":{"mainStar":"","character":"","highlights":[]},
+  "shiye":{"summary":"","gongluGong":"","currentDaXian":"","attention":""},
+  "caiyun":{"summary":"","caibaoGong":"","tianzaiGong":"","strategy":""},
+  "currentYears":[{"year":"","age":"","sihua":"禄X权X科X忌X","good":true,"summary":""}],
+  "suggestions":{"finance":"","career":"","relationship":"","health":""}
+}
+currentYears只列出当前大限10个流年。good：廉贞忌/武曲忌/太阳忌则false。语言简练。`;
+
+let rpt = null;
+
+async function generate() {
+  const txt = document.getElementById('input').value.trim();
+  if (!txt) return;
+  if (!txt.includes('文墨天机')) {
+    const e = document.getElementById('err');
+    e.style.display = 'block';
+    e.textContent = '请粘贴文墨天机导出的命盘数据（应以「文墨天机紫微斗数命盘」开头）';
+    return;
+  }
+  document.getElementById('input-view').style.display = 'none';
+  document.getElementById('loading-view').style.display = 'block';
+  try {
+    const res = await fetch('/api/report', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({mingpan: txt})
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    rpt = data;
+    renderReport();
+  } catch(e) {
+    document.getElementById('loading-view').style.display = 'none';
+    document.getElementById('input-view').style.display = 'block';
+    const em = document.getElementById('err');
+    em.style.display = 'block';
+    em.textContent = '解析失败：' + e.message;
+  }
+}
+
+function sz(text) {
+  if (!text) return '';
+  return text.split(/([禄权科忌])/).map(p => {
+    if (p==='禄') return '<span class="tag lu">禄</span>';
+    if (p==='权') return '<span class="tag quan">权</span>';
+    if (p==='科') return '<span class="tag ke">科</span>';
+    if (p==='忌') return '<span class="tag ji">忌</span>';
+    return '<span style="font-size:13px">'+p+'</span>';
+  }).join('');
+}
+
+function renderReport() {
+  document.getElementById('loading-view').style.display = 'none';
+  document.getElementById('report-view').style.display = 'block';
+  const b = rpt.basicInfo||{};
+  document.getElementById('r-lunar').textContent = b.lunarDate||'';
+  document.getElementById('r-chips').innerHTML = [
+    {l:'命主',v:b.mingZhu},{l:'身主',v:b.shenZhu},{l:'身宫',v:b.shenGong},{l:'五行局',v:b.wuXingJu}
+  ].map(c=>`<div class="chip"><span>${c.l}：</span>${c.v||''}</div>`).join('');
+  const m = rpt.mingGong||{};
+  document.getElementById('r-ming-metrics').innerHTML = `
+    <div class="metric"><div class="metric-label">命宫主星</div><div class="metric-val">${m.mainStar||''}</div></div>
+    <div class="metric"><div class="metric-label">身宫</div><div class="metric-val" style="color:#2e7d32">${b.shenGong||''}</div></div>`;
+  document.getElementById('r-character').textContent = m.character||'';
+  document.getElementById('r-highlights').innerHTML = (m.highlights||[]).map(h=>
+    `<div class="highlight"><div class="dot"></div><div style="font-size:13px;color:#333;line-height:1.6">${h}</div></div>`).join('');
+  const s = rpt.shiye||{};
+  document.getElementById('r-shiye-summary').textContent = s.summary||'';
+  document.getElementById('r-gonglu').textContent = s.gongluGong||'';
+  document.getElementById('r-daxian').textContent = s.currentDaXian||'';
+  document.getElementById('r-attention').innerHTML = s.attention ?
+    `<div class="alert-warn">⚠ ${s.attention}</div>` : '';
+  const c = rpt.caiyun||{};
+  document.getElementById('r-cai-summary').textContent = c.summary||'';
+  document.getElementById('r-caibao').textContent = c.caibaoGong||'';
+  document.getElementById('r-tianzhai').textContent = c.tianzaiGong||'';
+  document.getElementById('r-strategy').innerHTML = c.strategy ?
+    `<div class="alert-good">💡 ${c.strategy}</div>` : '';
+  document.getElementById('r-years').innerHTML = (rpt.currentYears||[]).map(y=>{
+    const good = y.good!==false;
+    return `<div class="year-item">
+      <div class="year-badge" style="background:${good?'#e8f5e9':'#ffebee'};color:${good?'#2e7d32':'#b71c1c'}">${y.year}</div>
+      <div style="flex:1">
+        <div class="year-title">${sz(y.sihua)}<span class="year-age">（${y.age}岁）</span></div>
+        <div class="year-desc">${y.summary||''}</div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('r-suggestions').innerHTML = [
+    {k:'finance',l:'财务建议'},{k:'career',l:'事业建议'},{k:'relationship',l:'感情建议'},{k:'health',l:'健康建议'}
+  ].map(item=>`<div class="section-card">
+    <div class="section-title">${item.l}</div>
+    <div style="font-size:13px;line-height:1.8;color:#333">${(rpt.suggestions||{})[item.k]||''}</div>
+  </div>`).join('');
+}
+
+function switchTab(idx, el) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.section').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('tab-'+idx).classList.add('on');
+}
+
+function reset() {
+  document.getElementById('report-view').style.display='none';
+  document.getElementById('input-view').style.display='block';
+  document.getElementById('input').value='';
+  document.getElementById('err').style.display='none';
+  rpt=null;
+}
+</script>
+</body>
+</html>
